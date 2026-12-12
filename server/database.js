@@ -1,7 +1,8 @@
 
 import Database from "better-sqlite3";
 
-const db = new Database("followup.db");
+const dbPath = process.env.DB_PATH || "followup.db";
+const db = new Database(dbPath);
 
 db.pragma("journal_mode = WAL");
 db.pragma("foreign_keys = ON");
